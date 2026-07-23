@@ -1,0 +1,23 @@
+[Unit]
+Description=RAG Research Assistant (FastAPI)
+After=network.target
+
+[Service]
+Type=simple
+User=raguser
+Group=raguser
+WorkingDirectory=/opt/ragapp/backend
+Environment="RAG_INDEX_FOLDER=/opt/ragapp/backend/faiss_index"
+Environment="RAG_GEN_MODEL=Qwen/Qwen2.5-1.5B-Instruct"
+Environment="RAG_TOP_K=5"
+Environment="RAG_MAX_NEW_TOKENS=250"
+ExecStart=/opt/ragapp/backend/venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=always
+RestartSec=5
+
+# basic hardening
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
